@@ -79,7 +79,10 @@ def resolved_artifacts_root(config: pytest.Config) -> Path:
 def pytest_configure(config: pytest.Config) -> None:
     for name, description in MARKERS:
         config.addinivalue_line("markers", "%s: %s" % (name, description))
-    config.option.xmlpath = str(resolved_artifacts_root(config) / "junit.xml")
+    # An explicit --junitxml on the command line wins; the default is derived
+    # from the artefacts root below so "reports/" means one directory only.
+    if not config.option.xmlpath:
+        config.option.xmlpath = str(resolved_artifacts_root(config) / "junit.xml")
 
 
 @pytest.fixture(scope="session")

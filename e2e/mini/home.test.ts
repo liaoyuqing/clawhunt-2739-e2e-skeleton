@@ -41,11 +41,14 @@ describe('mini program smoke', () => {
     log('simulator ready after ' + session.readyElapsedMs + 'ms');
   }, 240000);
 
-  afterAll(() => {
+  afterAll(async () => {
     const file = writeRunLog();
     log('run log written to ' + file);
+    // Await the disconnect: an open automation socket keeps the Node event
+    // loop alive long after jest has printed its summary, which turns a green
+    // run into a hung CI job.
     if (session) {
-      void session.mini.disconnect();
+      await session.mini.disconnect();
     }
   });
 

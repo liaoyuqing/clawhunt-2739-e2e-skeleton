@@ -47,11 +47,13 @@ points the same cases at the addresses above instead.
 
 ## Run
 
-    pytest api -m smoke               # API smoke
-    pytest web -m smoke               # web smoke
-    pytest api web                    # everything
-    pytest -m "loop1 or loop2"         # one loop
-    npm run test:mini                 # mini suite, from e2e/
+From the repository root, or from `e2e/` with the same paths minus the prefix:
+
+    pytest e2e/api -m smoke            # API smoke
+    pytest e2e/web -m smoke            # web smoke
+    pytest e2e/api e2e/web             # everything
+    pytest e2e -m "loop1 or loop2"     # one loop
+    npm --prefix e2e run test:mini     # mini suite
 
 Markers: `smoke`, `loop1`, `loop2`, `loop3`, `loop4`, `sales`, `contract`,
 `slow`, `demo`.
@@ -62,7 +64,10 @@ Every run mints a run id - `<yyyymmddThhmmss>-<4 random chars>` - and writes
 under `reports/<run_id>/`. Data the suites create is named
 `E2E-<run_id>-<label>`, so a run can be traced and cleaned up from one string.
 
-`reports/junit.xml` is written on every pytest invocation (see `pytest.ini`).
+`reports/junit.xml` is written on every pytest invocation; the path is resolved
+by `conftest.py` from `--e2e-artifacts-dir` or `E2E_ARTIFACTS_DIR`, so it does
+not depend on the directory pytest was started from. `reports/` itself is
+created on first run and is git-ignored.
 A failing browser case also leaves `trace-<case>.zip` (Playwright trace with
 DOM snapshots and screenshots), `failure-<case>.png` and
 `last-20-requests.log`. A passing case discards its trace.
@@ -71,7 +76,7 @@ DOM snapshots and screenshots), `failure-<case>.png` and
 
 `demo/test_failure_demo.py` fails on purpose and lives outside `testpaths`:
 
-    pytest demo/test_failure_demo.py -m demo
+    python -m pytest e2e/demo/test_failure_demo.py -m demo    # from the repo root
 
 It must exit 1 and leave the trace, the screenshot and the JUnit entry above,
 with the failing assertion named in `<failure message="...">`.

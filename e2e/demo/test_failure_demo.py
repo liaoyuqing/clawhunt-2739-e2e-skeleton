@@ -5,9 +5,9 @@ exists so the failure path can be demonstrated on demand: run it, then look at
 the run directory - there must be a Playwright trace, a full-page screenshot
 and a JUnit XML, and the JUnit entry must name the assertion that failed.
 
-Run:
+Run (from the repository root; the JUnit report lands in e2e/reports/):
 
-    pytest demo/test_failure_demo.py -m demo --junitxml=reports/demo-junit.xml
+    python -m pytest e2e/demo/test_failure_demo.py -m demo
 """
 
 from __future__ import annotations
