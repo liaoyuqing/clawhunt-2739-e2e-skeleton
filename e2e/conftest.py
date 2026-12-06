@@ -71,9 +71,7 @@ def resolved_artifacts_root(config: pytest.Config) -> Path:
     is started from the repository root or from e2e/.
     """
     raw = config.getoption("--e2e-artifacts-dir") or os.environ.get("E2E_ARTIFACTS_DIR")
-    root = Path(raw) if raw else ROOT / "reports"
-    if not root.is_absolute():
-        root = (ROOT / root).resolve()
+    root = Path(raw).resolve() if raw else ROOT / "reports"
     root.mkdir(parents=True, exist_ok=True)
     return root
 
