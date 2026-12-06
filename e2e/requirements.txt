@@ -1,0 +1,9 @@
+# Python side of the e2e project: pytest + httpx for the api suite,
+# pytest-playwright for the web suite, plus the local stub server.
+# Pinned to the versions the recorded evidence was produced with.
+pytest==8.4.2
+pytest-playwright==0.10.0
+playwright==1.64.1
+httpx==0.28.1
+fastapi==0.115.6
+uvicorn==0.34.0

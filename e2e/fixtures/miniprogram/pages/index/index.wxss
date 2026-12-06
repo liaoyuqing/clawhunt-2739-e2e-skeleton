@@ -1,0 +1,7 @@
+.page { padding: 32rpx; }
+.header { font-size: 40rpx; font-weight: 600; margin-bottom: 8rpx; }
+.subtitle { color: #8a8f99; font-size: 24rpx; margin-bottom: 24rpx; }
+.card { background: #ffffff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 16rpx; }
+.card-title { font-size: 30rpx; font-weight: 500; }
+.card-body { color: #666; font-size: 24rpx; margin-top: 6rpx; }
+.footer { margin-top: 32rpx; color: #2f7d32; font-size: 24rpx; }

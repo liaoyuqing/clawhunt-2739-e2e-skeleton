@@ -1,0 +1,13 @@
+<view class="page">
+  <view class="header" id="hero-title">E2E Fixture Home</view>
+  <view class="subtitle" id="hero-subtitle">fictional dataset · no network</view>
+  <view class="card" id="card-1">
+    <view class="card-title">Card A</view>
+    <view class="card-body">placeholder-invoice fixture row</view>
+  </view>
+  <view class="card" id="card-2">
+    <view class="card-title">Card B</view>
+    <view class="card-body">second fixture row</view>
+  </view>
+  <view class="footer" id="page-ready">{{readyText}}</view>
+</view>
